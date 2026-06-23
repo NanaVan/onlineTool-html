@@ -199,10 +199,10 @@ function limiter_ion_charge(input, tabId) {
     } else if (currentIonCharge > currentIonZ) {
         input.value = currentIonZ;
         currentIonCharge = currentIonZ;
-    } else if (currentIonCharge < currentIonZ - 3) {
+    } /*else if (currentIonCharge < currentIonZ - 3) {
         input.value = currentIonZ - 3;
         currentIonCharge = currentIonZ - 3;
-    }
+    }*/
 
     if (currentIonCharge < currentIonZ) {
         lifetimeElectronStrippingCheck.disabled = false;
