@@ -674,6 +674,31 @@ function change_ion_velocity(input, tabId) {
     if (typeof calc_U_e === 'function') { calc_U_e(tabId); }
 }
 
+// --- ECooler Energy Calculator 事例 ---
+function update_EC_voltage(input, tabId) {
+	const tabState = getTabState(tabId); // 获取当前 Tab 的独立状态
+
+	let ionEnergyForECInput = getElementForTab(tabId, 'ion_energy_for_EC');
+	let electronVoltageInput = getElementForTab(tabId, 'electron_voltage');
+	let ion_energy = parseFloat(ionEnergyForECInput.value); // [MeV/u]
+	
+	var U_e = ion_energy * MeV2u * me_kg * Math.pow(speed_c, 2) / elementary_charge * 1e-3; // [kV]
+
+	electronVoltageInput.value = U_e.toFixed(4);
+}
+
+function update_ion_energy(input, tabId) {
+	const tabState = getTabState(tabId); // 获取当前 Tab 的独立状态
+
+	let ionEnergyForECInput = getElementForTab(tabId, 'ion_energy_for_EC');
+	let electronVoltageInput = getElementForTab(tabId, 'electron_voltage');
+	let U_e = parseFloat(electronVoltageInput.value); // [kV]
+	
+	var ion_energy = U_e / MeV2u / me_kg / Math.pow(speed_c, 2) * elementary_charge * 1e3; // [MeV/u]
+
+	ionEnergyForECInput.value = ion_energy.toFixed(4);
+}
+
 // --- DOMContentLoaded 事件监听器 ---
 document.addEventListener('DOMContentLoaded', async function() {
     // --- 定义一个辅助函数来绑定事件，减少重复代码 ---
@@ -708,6 +733,9 @@ document.addEventListener('DOMContentLoaded', async function() {
     bindInputEvents('ion_beta', change_ion_beta);
     bindInputEvents('ion_velocity', change_ion_velocity);
 
+	// --- 绑定 ECoolerCalculator 相关的输入框事件 ---
+	bindInputEvents('electron_voltage', update_ion_energy);
+	bindInputEvents('ion_energy_for_EC', update_EC_voltage);
 
     // --- 初始离子信息设置 ---
     // 这个函数也会触发 harmCalc 和 calc_U_e
