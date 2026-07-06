@@ -733,8 +733,13 @@ function update_gtr_result(tabId){
 		}
 		// 狭缝的内侧标记为正数，而狭缝外侧标记为负数
 		var gtr = Math.pow(Math.pow(gamma, -2) - (last_freq - init_freq) / init_freq / (init_x - last_x) * max_Ds * 1e3 , -1/2);
-		gtr_result.innerHTML = gtr !== null ?
+
+		if (gtr !== gtr) {
+			gtr_result.innerHTML = '<span style="color:red; font-family:Roboto;">' + 'Invalid result! Check your input!' + '</span>'; 
+		} else {
+		    gtr_result.innerHTML = gtr !== null ?
             `<span style="color:darkorange; font-family:Roboto;">${gtr.toFixed(5)}</span>` : '';
+		}
 	}
 }
 
