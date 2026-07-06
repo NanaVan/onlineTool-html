@@ -699,6 +699,66 @@ function update_ion_energy(input, tabId) {
 	ionEnergyForECInput.value = ion_energy.toFixed(4);
 }
 
+// --- gammat esitimation 事例 ---
+function update_gtr_result(tabId){
+	const tabState = getTabState(tabId);
+	if (tabId === 'SRing') {
+		let init_freq = parseFloat(getElementForTab(tabId, 'gtr_init_freq').value);
+		let last_freq = parseFloat(getElementForTab(tabId, 'gtr_last_freq').value);
+		let init_x = parseFloat(getElementForTab(tabId, 'gtr_init_pos').value);
+		let last_x = parseFloat(getElementForTab(tabId, 'gtr_last_pos').value);
+		let gamma = parseFloat(getElementForTab(tabId, 'gtr_ion_gamma').value);
+		let selectMode = getElementForTab(tabId, 'gtr_selectMode');
+		let gtr_result = getElementForTab(tabId, 'gtr_estimated_result');
+
+		var mode_index = selectMode.selectedIndex;
+		var max_Ds = 0; // [m]
+		switch (mode_index) {
+			case 0:
+				max_Ds = 42.7920852; // isochronous mode, γt = 1.67
+				break;
+			case 1:
+				max_Ds = 58.4388766; // isochronous mode, γt = 1.43
+				break;
+			case 2: 
+				max_Ds = 7.999144509; // normal mode
+				break;
+			case 3:
+				max_Ds = 8.681739273; // internal-target mode
+				break;
+			default:
+				console.warn(`Invalid mode selected for γt estimation in tab ${tabId}.`);
+				max_Ds = 6.9977299886; // accumulation mode
+				return;
+		}
+		// 狭缝的内侧标记为正数，而狭缝外侧标记为负数
+		var gtr = Math.pow(Math.pow(gamma, -2) - (last_freq - init_freq) / init_freq / (init_x - last_x) * max_Ds * 1e3 , -1/2);
+		gtr_result.innerHTML = gtr !== null ?
+            `<span style="color:darkorange; font-family:Roboto;">${gtr.toFixed(5)}</span>` : '';
+	}
+}
+
+const gtrInputBaseIds = ['gtr_init_freq', 'gtr_last_freq', 'gtr_init_pos', 'gtr_last_pos', 'gtr_ion_gamma', 'gtr_selectMode'];
+
+all_tab_ids.forEach(tabID => {
+    gtrInputBaseIds.forEach(baseID => {
+        const inputElement = getElementForTab(tabID, baseID);
+        if (inputElement) {
+            // 监听 'keypress' 事件，特别是回车键
+            inputElement.addEventListener('keypress', function(e) {
+                if (e.keyCode === 13) { // 检查是否是回车键
+                    update_gtr_result(tabID); // 调用 gtr_result 并传入当前 Tab ID
+                }
+            });
+            // 也可以监听 'change' 事件，当输入框失去焦点或值改变时触发
+            inputElement.addEventListener('change', function() {
+                update_gtr_result(tabID); // 调用 gtr_result 并传入当前 Tab ID
+            });
+        }
+    });
+});
+
+
 // --- DOMContentLoaded 事件监听器 ---
 document.addEventListener('DOMContentLoaded', async function() {
     // --- 定义一个辅助函数来绑定事件，减少重复代码 ---

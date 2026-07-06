@@ -40,6 +40,11 @@ function openRing(evt, ringName) {
   } else {
       console.warn("beamCalc function not found. Beam estimation will not update on tab switch.");
   }
+
+  // gtr estimation 是独立的，可随时触发
+  if (typeof update_gtr_result === 'function') {
+	update_gtr_result(ringName);
+  }
 }
 
 // helper function to get an element by its base ID and the current tab ID

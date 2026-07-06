@@ -236,9 +236,7 @@ a:visited{
 	<td width="100"></td>
   </tr>
  </table>
- </div>
 
- <div style="padding:5% 0 5%;">
  <h1 align="center">ECooler Energy Calculator</h1>
 
  <table id="EC_calculator_SRing" align="center">
@@ -253,6 +251,52 @@ a:visited{
 		<td style="text-align:left">[kV]</td>
 	</tr>
  </table>
+
+ <h1 align="center">γ<sub>t</sub> Estimation</h1>
+ <table id="gtr_estimation_tb_SRing" align="center">
+	<tr>
+		<td style="text-align:right">Frequency before change:</td>
+		<td><input type="text" id="gtr_init_freq_SRing" size="10" value="309903.50" enterkeyhint="done"></td>
+		<td style="text-alig:left">[kHz]</td>
+	</tr>
+	<tr>
+		<td style="text-align:right">Frequency after change:</td>
+		<td><input type="text" id="gtr_last_freq_SRing" size="10" value="309792.00" enterkeyhint="done"></td>
+		<td style="text-alig:left">[kHz]</td>
+	</tr>
+	<tr>
+		<td style="text-align:right">Ring mode:</td>
+		<td><select id="gtr_selectMode_SRing">
+			<option value='gtr_isochronous_1.67'>isochronous(γt = 1.67)</option>
+			<option value='gtr_isochronous_1.43'>isochronous(γt = 1.43)</option>
+			<option value='gtr_normal'>normal(large/small)</option>
+			<option value='gtr_inter_target'>internal target(before/after deceleration)</option>
+			</select>
+		</td>
+		<td></td>
+	</tr>
+	<tr>
+		<td style="text-align:right">γ<sub>ion</sub>:</td>
+		<td><input type="text" id="gtr_ion_gamma_SRing" size="10" value="1.35225" enterkeyhint="done"></td>
+		<td></td>
+	</tr>
+	<tr>
+		<td style="text-align:right">Slit position before change:</td>
+		<td><input type="text" id="gtr_init_pos_SRing" size="10" value="-10" enterkeyhint="done"></td>
+		<td style="text-align:left">[mm]</td>
+	</tr>
+	<tr>
+		<td style="text-align:right">Slit position after change:</td>
+		<td><input type="text" id="gtr_last_pos_SRing" size="10" value="65" enterkeyhint="done"></td>
+		<td style="text-align:left">[mm]</td>
+	</tr>
+	<tr>
+		<td style="text-align:right">Estimated γ<sub>t</sub>:</td>
+		<td style="text-align:left" id="gtr_estimated_result_SRing"></td>
+		<td></td>
+	</tr>
+ </table>
+
  </div>
 
  <hr width="15%" />
@@ -647,8 +691,8 @@ a:visited{
 		<td><select id='selectMode_SRing'>
 				<option value='inter_befDec_target'>internal target(before deceleration)</option>
 				<option value='inter_AfDec_target'>internal target(after deceleration)</option>
-				<option value='isochronous_1.43'>isochronous(γ = 1.43)</option>
-				<option value='isochronous_1.67'>isochronous(γ = 1.67)</option>
+				<option value='isochronous_1.43'>isochronous(γt = 1.43)</option>
+				<option value='isochronous_1.67'>isochronous(γt = 1.67)</option>
 				<option value='normal_large'>normal(large emittance)</option>
 				<option value='normal_small'>normal(small emittance)</option>
 			</select>
@@ -873,9 +917,7 @@ a:visited{
 	<td width="100"></td>
   </tr>
  </table>
- </div>
 
-  <div style="padding:5% 0 5%;">
  <h1 align="center">ECooler Energy Calculator</h1>
 
  <table id="EC_calculator_CSRe" align="center">
